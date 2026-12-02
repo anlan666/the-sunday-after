@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f37">
+  <meta name="description" content="Track the team that knocked Dallas out of every NFL postseason since 2000. Compare every franchise and follow every elimination to the final whistle.">
+  <meta property="og:title" content="The Sunday After — Who knocked out the team that beat Dallas?">
+  <meta property="og:description" content="Every Dallas exit and what happened next, across 26 completed NFL seasons.">
+  <title>The Sunday After | NFL playoff tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="container mast-inner"><a href="#top" class="brand"><span class="mark" aria-hidden="true">Ⅲ</span>The Sunday After</a><nav aria-label="Page sections"><a href="#replay">Replay</a><a href="#league">Compare</a><a href="#method">Sources</a></nav></div></header>
+  <main id="top">
+    <section class="hero"><div class="container">
+      <div class="eyebrow"><i aria-hidden="true"></i>NFL postseason archive <span>2000–2025</span></div>
+      <div class="hero-grid">
+        <div><h1>WHO BEAT<br>THE TEAM THAT<br><em>BEAT DALLAS?</em></h1>
+        <p class="deck">The Cowboys lost ten playoff games in 26 seasons. Follow the other team into its next game and see how often Dallas lost to a future champion.</p></div>
+        <aside class="scoreboard" aria-label="Dallas opponents following a playoff victory over the Cowboys">
+          <div class="board-cap">DALLAS ELIMINATORS <span>FINAL</span></div>
+          <div class="big-score"><span id="next-score">6</span><b>/</b><span id="exit-score">10</span></div>
+          <p>lost their very next playoff game</p>
+          <div class="yardline" aria-hidden="true"></div>
+          <div class="board-foot"><b id="champ-score">1</b> went on to win the Super Bowl</div>
+        </aside>
+      </div>
+      <div class="stats" aria-label="Dallas across the 2000 through 2025 seasons">
+        <div><strong id="dal-record">4–10</strong><span>Dallas playoff record</span></div>
+        <div><strong id="dal-missed">16</strong><span>Seasons outside the playoffs</span></div>
+        <div><strong id="dal-league">—</strong><span>Round-matched NFL rate of next-game exits</span></div>
+      </div>
+    </div></section>
+    <section class="paper"><div class="container">
+      <article class="case-note"><div class="flag">THE GREEN BAY FILE</div><p>Green Bay sent Dallas home in <b>2014, 2016 and 2023</b>. The Packers lost their very next game all three times. Their margins were six, 23 and three points. <a href="#replay" id="packers-link">Replay the latest one</a>.</p></article>
+      <section id="replay" class="section-block">
+        <div class="section-head"><div><p class="kicker">Season by season</p><h2>Replay an exit</h2></div><label>Franchise<select id="team" aria-label="Choose a franchise"></select></label></div>
+        <div class="legend"><span><b class="swatch exit"></b>Playoff exit</span><span><b class="swatch champ"></b>Won the Super Bowl</span><span><b class="swatch miss"></b>Missed the playoffs</span></div>
+        <div id="timeline" class="timeline" role="group" aria-label="Choose an NFL season"></div>
+        <div id="season-detail" class="season-detail" aria-live="polite"></div>
+      </section>
+      <section id="league" class="section-block">
+        <div class="section-head"><div><p class="kicker">All 32 franchises</p><h2>How does it compare?</h2></div><label>Compare by<select id="metric"><option value="next">Opponent lost next game</option><option value="champ">Opponent won the Super Bowl</option><option value="close">Lost by eight points or fewer</option><option value="miss">Missed the playoffs</option></select></label></div>
+        <p id="ranking-note" class="ranking-note"></p>
+        <div id="ranking" class="ranking" aria-live="polite"></div>
+        <button id="expand" class="expand" type="button" aria-expanded="false">Show all 32 franchises</button>
+      </section>
+      <section id="method" class="method"><div><p class="kicker">The scorebook</p><h2>Sources &amp; method</h2></div><div>
+        <p>We used regular-season and postseason final scores from the 2000 through 2025 NFL seasons. A season carries the year it began. The 2026 postseason is still ahead. Houston joins the denominator in its first season, 2002. Franchises follow their teams through relocations.</p>
+        <p>For each playoff loss, we follow the winner for the rest of that same bracket. A Super Bowl loss counts as a loss to the eventual champion. It has no following game and is excluded from the next-game rate. Ties in a ranking share their place.</p>
+        <p>The round-matched NFL rate weights other franchises’ next-game loss rates in each round by the number of Dallas losses in that round. It compares results across brackets with the same mix of wild-card and divisional exits as Dallas. These small samples describe the past.</p>
+        <p>Each score in the replay links to its game record. The local data file keeps the dashboard usable offline. <a href="https://github.com/nflverse/nfldata/blob/b1fe30c5b6b5a19cbf51a228a1fea2fa480281f4/data/games.csv">nflverse schedule snapshot</a> · <a href="https://www.dallascowboys.com/news/game-recap-cowboys-season-ends-48-32">Cowboys’ 2023 game recap</a> · <a href="https://poidh.xyz/base/bounty/1571">Original poidh challenge</a></p>
+      </div></section>
+    </div></section>
+  </main>
+</body>
+</html>
